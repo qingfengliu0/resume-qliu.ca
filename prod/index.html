@@ -1,183 +1,216 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-	<meta name="generator" content="Hugo 0.148.0">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qingfeng Liu – Resume</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Qingfeng (Steven) Liu, systems administrator in Victoria, BC. Projects in PowerShell, Azure, Terraform and Ansible.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Qingfeng Liu | Systems Administrator</title>
   <style>
-     
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      height: 100%;
-      background-color: #000;  
-      color: #fff;             
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.5;
+    :root {
+      --ink: #17212d;
+      --muted: #465565;
+      --line: #c9d2dc;
+      --accent: #194873;
+      --paper: #fff;
+      --sheet-width: 47rem;
+      --page-gutter: clamp(1rem, 4vw, 2rem);
+      color: var(--ink);
+      background: var(--paper);
+      font: 100%/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-     
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, ul { margin: 0; }
+    html { scroll-padding-top: 7rem; }
+    a { color: var(--accent); text-underline-offset: 0.16em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .shell {
+      width: min(var(--sheet-width), calc(100% - 2 * var(--page-gutter)));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      z-index: 3;
+      padding: 0.6rem 1rem;
+      background: var(--paper);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+      min-height: 3.55rem;
+      padding: 0.35rem 9rem 0.35rem 0;
+    }
+    .brand { font-size: 0.95rem; font-weight: 700; }
+    .nav-links, .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.2rem;
+    }
+    .nav-links a, .footer-links a, .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+    .nav-links a { font-size: 0.925rem; text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+
     #visitor-count {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      background-color: #fff;  
-      color: #000;             
-      padding: 6px 10px;
-      border-radius: 4px;
-      font-size: 0.9rem;
-      z-index: 1000;
-      font-weight: bold;
-      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.2);
+      inset-block-start: 0.65rem;
+      inset-inline-end: max(var(--page-gutter), calc((100% - var(--sheet-width)) / 2));
+      max-inline-size: 8.25rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 0.25rem;
+      color: var(--muted);
+      background: var(--paper);
+      font-size: 0.875rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      text-align: right;
     }
+    #visitor-number { color: var(--accent); font-weight: 700; }
+    #visitor-status { display: block; font-size: 0.75rem; }
+    #visitor-status:empty { display: none; }
 
-     
-    .container {
-      max-width: 800px;
-      margin: 80px auto 40px;  
-      padding: 20px;
-    }
-    header {
+    .intro {
+      padding-block: clamp(2rem, 6vw, 3.7rem) 1.75rem;
       text-align: center;
-      margin-bottom: 40px;
     }
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 8px;
+    .intro h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    .intro h1 {
+      font-size: clamp(2.05rem, 6vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
     }
-    header p {
-      font-size: 1rem;
-      color: #ccc;
+    .intro .position {
+      margin-top: 0.5rem;
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    .intro .summary {
+      max-width: 39rem;
+      margin: 0.85rem auto 0;
+      color: var(--muted);
+    }
+    .intro .text-link { margin-top: 0.15rem; }
+
+    .section, .site-footer {
+      padding-block: 0.7rem 1.8rem;
+    }
+    h2 {
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.36rem;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      line-height: 1.2;
+    }
+    h3 { font-size: 1.075rem; line-height: 1.4; }
+    .period, .credential p { color: var(--muted); font-size: 0.95rem; }
+    .period { margin-top: 0.1rem; }
+    .project-list, .role ul, .credential-list { padding-inline-start: 1.25rem; }
+    .project, .role li, .credential { padding-inline-start: 0.2rem; }
+    .project + .project, .role + .role { margin-top: 0.95rem; }
+    .project p { margin-top: 0.15rem; }
+    .role ul { margin-top: 0.4rem; }
+    .role li + li { margin-top: 0.18rem; }
+    .credential + .credential { margin-top: 0.55rem; }
+    .text-link { font-weight: 650; }
+    .project .text-link, .credential .text-link { min-height: 1.8rem; }
+    .site-footer { padding-top: 0.35rem; }
+    .site-footer h2 { margin-bottom: 0.3rem; }
+
+    @media (max-width: 37rem) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 0.35rem 0 0.15rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        min-height: 2.7rem;
+        padding-inline-end: 9rem;
+      }
+      .intro { padding-bottom: 1.35rem; }
+      .section, .site-footer { padding-bottom: 1.45rem; }
     }
 
-     
-    .section {
-      margin-bottom: 40px;
-    }
-    .section h2 {
-      font-size: 1.7rem;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #fff;
-      display: inline-block;
-    }
-    .section p {
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-      color: #ddd;
-    }
-    .section ul {
-      list-style-type: none;
-      padding-left: 0;
-    }
-    .section ul li {
-      margin-bottom: 8px;
-      padding-left: 16px;
-      position: relative;
-    }
-    .section ul li:before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #fff;
-    }
-
-     
-    .job {
-      margin-bottom: 24px;
-    }
-    .job h3 {
-      font-size: 1.2rem;
-      margin-bottom: 4px;
-    }
-    .job .period {
-      font-style: italic;
-      color: #aaa;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-    }
-
-     
-    .cert-card {
-      background-color: #111;  
-      border: 1px solid #fff;
-      border-radius: 6px;
-      padding: 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .cert-details h4 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-    .cert-details p {
-      font-size: 0.9rem;
-      color: #ccc;
-      margin-bottom: 4px;
-    }
-    .cert-details a {
-      display: inline-block;
-      margin-top: 4px;
-      color: #fff;
-      background-color: #000;
-      border: 1px solid #fff;
-      padding: 4px 8px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-    .cert-details a:hover {
-      background-color: #fff;
-      color: #000;
-    }
-
-     
-    .edu-item, .cert-item {
-      margin-bottom: 16px;
-    }
-    .edu-item h4, .cert-item h4 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-    .edu-item p, .cert-item p {
-      font-size: 0.9rem;
-      color: #ccc;
-      margin-bottom: 4px;
+    @media print {
+      @page { margin: 0.55in; }
+      :root { color: #111; background: #fff; font-size: 10.5pt; }
+      .shell { width: 100%; }
+      .site-header, .skip-link { display: none; }
+      .intro, .section, .site-footer { padding-block: 0.25rem 0.65rem; }
+      .intro h1 { font-size: 2.15rem; }
+      .intro .summary { margin-top: 0.45rem; }
+      h2 { font-size: 1.5rem; margin-bottom: 0.45rem; }
+      h2, h3, .period { break-after: avoid; }
+      .project, .credential { break-inside: avoid; }
+      .role li { break-inside: avoid; }
+      .role + .role, .project + .project { margin-top: 0.5rem; }
+      .text-link, .footer-links a, .project .text-link, .credential .text-link {
+        display: inline;
+        min-height: 0;
+      }
+      a { color: #111; }
     }
   </style>
 </head>
-<body>
-  
-  <div id="visitor-count">Visitors: <span id="visitor-number">0</span></div>
-
-  <div class="container">
-    
-    <header>
-      <h1>Qingfeng Liu</h1>
-      <p>System Administrator | DevOps Enthusiast</p>
-    </header>
-
-    
-    <div class="section contact-info">
-      <h2>Contact Information</h2>
-      <p>Email: <a href="mailto:steven@qliu.ca">steven@qliu.ca</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/qingfeng-liu-15ab16143/" target="_blank">linkedin.com/in/qingfeng-liu-15ab16143</a></p>
-      <p>Location: Victoria, BC, Canada</p>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="topbar shell">
+      <p class="brand">Steven Liu</p>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p id="visitor-count" role="status">
+        Visits <span id="visitor-number"></span>
+        <span id="visitor-status">Unavailable</span>
+      </p>
     </div>
+  </header>
 
-    
-    <div class="section">
-      <h2>Professional Experience</h2>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="page-heading">
+      <h1 id="page-heading">Qingfeng (Steven) Liu</h1>
+      <p class="position">Systems Administrator · Victoria, BC</p>
+      <p class="summary">I administer Windows servers and network devices, troubleshoot service outages, and automate routine maintenance with PowerShell.</p>
+      <a class="text-link" href="mailto:steven@qliu.ca">Email me</a>
+    </section>
 
-      
-      <div class="job">
-        <h3>System Administrator</h3>
-        <p class="period">Blackman Support Services Ltd · Permanent Full-time · Feb 2025 – Present (5 mos) · Victoria, BC</p>
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+
+      <article class="role">
+        <div>
+          <h3>System Administrator</h3>
+          <p class="period">Blackman Support Services Ltd · Feb 2025–Present</p>
+        </div>
         <ul>
           <li>Install, configure, and maintain servers, network devices, and applications.</li>
           <li>Monitor performance and troubleshoot to ensure maximum uptime and reliability.</li>
@@ -186,40 +219,42 @@
           <li>Manage user accounts, permissions, and access controls in Active Directory and Azure AD.</li>
           <li>Implement and document security policies, perform regular updates, and apply patches.</li>
           <li>Evaluate emerging technologies to improve system performance and efficiency.</li>
-          <li>Training and Boarding New Staff</li>
         </ul>
-      </div>
+      </article>
 
-      
-      <div class="job">
-        <h3>Junior System Administrator</h3>
-        <p class="period">Blackman Support Services Ltd · Permanent Full-time · Feb 2024 – Feb 2025 (1 yr 1 mo) · Victoria, BC (On-site)</p>
+      <article class="role">
+        <div>
+          <h3>Junior System Administrator</h3>
+          <p class="period">Blackman Support Services Ltd · Feb 2024–Feb 2025</p>
+        </div>
         <ul>
-          <li>Assisted with installation, configuration, and maintenance of servers and network hardware.test</li>
+          <li>Assisted with installation, configuration, and maintenance of servers and network hardware.</li>
           <li>Monitored system health and addressed issues to maintain optimal reliability.</li>
           <li>Performed regular system backups and helped implement recovery plans.</li>
           <li>Provided Tier 2 support to resolve hardware and software-related problems.</li>
           <li>Collaborated on security policy enforcement and patch management.</li>
-          <li>Documented configurations, procedures, and troubleshooting steps for future reference.test</li>
+          <li>Documented configurations, procedures, and troubleshooting steps for future reference.</li>
         </ul>
-      </div>
+      </article>
 
-      
-      <div class="job">
-        <h3>Tier 2 Support Technician</h3>
-        <p class="period">Aug 2022 – Mar 2024 (1 yr 8 mos)</p>
+      <article class="role">
+        <div>
+          <h3>Tier 2 Support Technician</h3>
+          <p class="period">Aug 2022–Mar 2024</p>
+        </div>
         <ul>
           <li>Provided remote and on-site Tier 2 support for hardware and software issues.</li>
           <li>Logged and documented work in ticketing system to maintain accurate records.</li>
           <li>Performed scheduled maintenance on IT systems to prevent downtime.</li>
           <li>Tracked equipment, software licenses, and time allocations for billing processes.</li>
         </ul>
-      </div>
+      </article>
 
-      
-      <div class="job">
-        <h3>Computer Technician</h3>
-        <p class="period">DTI Computers Inc. · Permanent Full-time · Feb 2021 – Jul 2022 (1 yr 6 mos) · Victoria, BC, Canada</p>
+      <article class="role">
+        <div>
+          <h3>Computer Technician</h3>
+          <p class="period">DTI Computers Inc. · Feb 2021–Jul 2022</p>
+        </div>
         <ul>
           <li>Diagnosed and resolved technical issues for end-users, both in-person and remotely.</li>
           <li>Managed inventory, sales, and recycling of hardware according to company policies.</li>
@@ -227,87 +262,123 @@
           <li>Researched solutions using technical manuals and user guides.</li>
           <li>Provided user training and documented all support activities.</li>
         </ul>
-      </div>
-    </div>
+      </article>
+    </section>
 
-    
-    <div class="section">
-      <h2>Projects & DevOps Work</h2>
-      <ul>
-        <li>GitHub Repositories: <a href="https://github.com/qingfengliu0" target="_blank">github.com/qingfengliu0</a></li>
-        <li>Infrastructure as Code: Wrote Terraform modules for Azure resource provisioning and automation.</li>
-        <li>Ansible Automation: Developed playbooks to automate server configuration, patching, and health checks.</li>
-        <li>Atlantis Integration: Configured Atlantis for collaborative Terraform pull request workflows on GitHub.</li>
-        <li>DevOps Tooling: Built CI/CD pipelines using Jenkins and GitHub Actions to streamline application deployments.</li>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul class="project-list">
+        <li class="project">
+          <h3>SonicWall backup script</h3>
+          <p>At work, I replaced manual firewall exports with a weekly PowerShell job. It calls the SonicOS API, checks that a backup file was created and has content, and emails failures. A weekly status report lets the team confirm the job ran.</p>
+          <a class="text-link" href="https://github.com/qingfengliu0/homelab-ansible/tree/main/windows/sonicwall-backup">SonicWall PowerShell example</a>
+        </li>
+        <li class="project">
+          <h3>TLS certificate renewal for RD Gateway and IIS</h3>
+          <p>I wrote a PowerShell hook for win-acme that checks a renewed certificate and its private key before updating the Windows RD Gateway binding. I also documented how to use win-acme’s IIS plugin to update website bindings after renewal.</p>
+          <a class="text-link" href="https://github.com/qingfengliu0/homelab-ansible/tree/main/windows/win-acme-ssl">win-acme hook and IIS setup</a>
+        </li>
+        <li class="project">
+          <h3>This résumé site</h3>
+          <p>I use Terraform to provision separate Azure test and production environments. GitHub Actions deploys changes from each branch to the matching Azure Storage site.</p>
+          <a class="text-link" href="https://github.com/qingfengliu0/AzureIaC">Azure Terraform code</a>
+        </li>
+        <li class="project">
+          <h3>Ansible and Terraform in my homelab</h3>
+          <p>I write Ansible playbooks to set up services, apply updates, and run health checks. I configured Atlantis so Terraform plans run from GitHub pull requests.</p>
+          <a class="text-link" href="https://github.com/qingfengliu0/homelab-ansible">Homelab Ansible playbooks</a>
+        </li>
       </ul>
-    </div>
+    </section>
 
-    
-    <div class="section">
-      <h2>Education</h2>
-      <div class="edu-item">
-        <h4>University of Victoria</h4>
-        <p>Bachelor of Science (BSc), Mathematics and Computer Science · Sep 2016 – May 2020</p>
-      </div>
-    </div>
+    <section class="section" aria-labelledby="credentials-heading">
+      <h2 id="credentials-heading">Education &amp; certifications</h2>
+      <ul class="credential-list">
+        <li class="credential">
+          <h3>University of Victoria</h3>
+          <p>BSc, Mathematics and Computer Science · 2020</p>
+        </li>
+        <li class="credential">
+          <h3>ITIL Foundation (Version 5)</h3>
+          <p>PeopleCert</p>
+        </li>
+        <li class="credential">
+          <h3>Cisco CCNA</h3>
+          <p>Issued Jun 2024 · Expires Jun 2027</p>
+          <a class="text-link" href="https://www.credly.com/badges/473190436">Verify CCNA</a>
+        </li>
+        <li class="credential">
+          <h3>CompTIA Security+</h3>
+          <p>Issued Jan 2021 · Expires Jan 2027</p>
+          <a class="text-link" href="https://verify.comptia.org/F5REJR4HTGBE1W9G">Verify Security+</a>
+        </li>
+        <li class="credential">
+          <h3>CompTIA A+</h3>
+          <p>Issued Jun 2020 · Expires Jan 2027</p>
+          <a class="text-link" href="https://verify.comptia.org/CC0XLJRNYG11Q6GE">Verify A+</a>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-    
-    <div class="section">
-      <h2>Certifications</h2>
-
-      
-      <div class="cert-card">
-        <div class="cert-details">
-          <h4>Cisco Certified Network Associate (CCNA)</h4>
-          <p>Issued: Jun 2024 · Expires: Jun 2027</p>
-          <p>Credential ID: 473190436</p>
-          <a href="https://www.credly.com/badges/473190436" target="_blank">Show Credential</a>
-        </div>
-      </div>
-
-      
-      <div class="cert-card">
-        <div class="cert-details">
-          <h4>CompTIA Security+</h4>
-          <p>Issued: Jan 2021 · Expires: Jan 2027</p>
-          <p>Credential ID: F5REJR4HTGBE1W9G</p>
-          <a href="https://verify.comptia.org/F5REJR4HTGBE1W9G" target="_blank">Show Credential</a>
-        </div>
-      </div>
-
-      
-      <div class="cert-card">
-        <div class="cert-details">
-          <h4>CompTIA A+</h4>
-          <p>Issued: Jun 2020 · Expires: Jan 2027</p>
-          <p>Credential ID: CC0XLJRNYG11Q6GE</p>
-          <a href="https://verify.comptia.org/CC0XLJRNYG11Q6GE" target="_blank">Show Credential</a>
+  <footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+    <div class="footer-row shell">
+      <div>
+        <h2 id="contact-heading">Get in touch</h2>
+        <div class="footer-links">
+          <a href="mailto:steven@qliu.ca">steven@qliu.ca</a>
+          <a href="https://www.linkedin.com/in/qingfeng-liu-15ab16143/">LinkedIn</a>
+          <a href="https://github.com/qingfengliu0">GitHub</a>
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  
   <script>
     async function updateVisitorCount() {
+      const visitorNumber = document.getElementById('visitor-number');
+      const visitorStatus = document.getElementById('visitor-status');
+      const storageKey = 'visitorCount';
+      visitorNumber.textContent = '';
+      visitorStatus.textContent = 'Loading…';
+
       try {
-        const saved = localStorage.getItem('visitorCount');
-        if (saved) {
-          document.getElementById('visitor-number').textContent = saved;
+        const saved = localStorage.getItem(storageKey);
+        if (saved && /^\d+$/.test(saved)) {
+          visitorNumber.textContent = saved;
+          visitorStatus.textContent = 'Last known';
         }
-        const response = await fetch('https://func-recordvisit-prod.azurewebsites.net/api/HttpTrigger1?');
-        if (!response.ok) {
-          throw new Error('Network response was not ok: ' + response.statusText);
+      } catch {
+        // The API can still be used when browser storage is blocked.
+      }
+
+      const request = new AbortController();
+      const timeout = setTimeout(() => request.abort(), 8000);
+      try {
+        const response = await fetch('https://func-recordvisit-prod.azurewebsites.net/api/HttpTrigger1?', {
+          cache: 'no-store',
+          signal: request.signal,
+        });
+        if (!response.ok) throw new Error('Visitor count request failed');
+
+        const count = (await response.text()).trim();
+        if (!/^\d+$/.test(count)) throw new Error('Invalid visitor count');
+
+        visitorNumber.textContent = count;
+        visitorStatus.textContent = '';
+        try {
+          localStorage.setItem(storageKey, count);
+        } catch {
+          // The current count remains visible when browser storage is blocked.
         }
-        const data = await response.text();
-        document.getElementById('visitor-number').textContent = data;
-        localStorage.setItem('visitorCount', data);
-      } catch (err) {
-        console.error('Error fetching visitor count:', err);
+      } catch {
+        if (!visitorNumber.textContent) visitorStatus.textContent = 'Unavailable';
+      } finally {
+        clearTimeout(timeout);
       }
     }
+
     updateVisitorCount();
   </script>
 </body>
 </html>
-
